@@ -251,7 +251,17 @@ Church information <span class="chev" aria-hidden="true">&#9662;</span></button>
     items().forEach(function (el) {
       var match = which === 'all' || el.getAttribute('data-category') === which;
       el.hidden = !match;
-      if (match) shown++;
+      // The stylesheet cannot tell which items a filter has hidden: :nth-child
+      // counts them all. So mark the visible ones here, and the layout (the
+      // flush top of the first row, and which side each photo sits on) goes by
+      // what the reader actually sees, not by position in the full list.
+      el.classList.remove('pl-v-first', 'pl-v-second', 'pl-v-odd', 'pl-v-even');
+      if (match) {
+        shown++;
+        if (shown === 1) el.classList.add('pl-v-first');
+        if (shown === 2) el.classList.add('pl-v-second');
+        el.classList.add(shown % 2 ? 'pl-v-odd' : 'pl-v-even');
+      }
     });
     btns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === which));
