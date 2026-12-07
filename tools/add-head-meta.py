@@ -103,6 +103,10 @@ def main() -> int:
             skipped += 1
             continue
 
+        # Vestry records manage their own noindex tags; never add canonical/og.
+        if "vestry-records" in path.parts:
+            continue
+
         # Strip any previous run before measuring the anchor.
         cleaned = BLOCK_RE.sub("", html)
 

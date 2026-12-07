@@ -1,3 +1,11 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Vestry records: public but not searchable. The page also carries a noindex
+# meta tag. Deliberately NOT in robots.txt (a Disallow would stop crawlers from
+# ever seeing this noindex) and NOT in sitemap.xml.
+[[headers]]
+  for = "/leadership/vestry-records/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
