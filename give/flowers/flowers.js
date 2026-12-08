@@ -48,7 +48,14 @@
       .then(function (j) {
         if (!j || !j.ok) throw new Error("failed");
         document.getElementById("fl-wrap").classList.add("fl-on");
-        document.getElementById("fl-done").scrollIntoView({ behavior: "smooth", block: "center" });
+        var s1 = document.getElementById("fl-s1"), s2 = document.getElementById("fl-s2");
+        if (s1) { s1.className = "is-done"; s1.querySelector(".n").textContent = "\u2713"; s1.querySelector("p").innerHTML = "<strong>Names saved.</strong>"; }
+        if (s2) { s2.querySelector("p").innerHTML = "<strong>Make your gift.</strong> Complete it below."; }
+        var parts = [];
+        if (v.memory) parts.push("in memory of " + v.memory.split(/\r?\n/).join(", "));
+        if (v.honor) parts.push("in thanksgiving for " + v.honor.split(/\r?\n/).join(", "));
+        document.getElementById("fl-recap").textContent = "Saved for " + title + ": " + parts.join("; ") + ".";
+        document.getElementById("fl-steps").scrollIntoView({ behavior: "smooth", block: "start" });
       })
       .catch(function () { fail("Sorry, that didn’t go through. Please try again, or write to giving@stjcsh.org with your names."); });
   });
