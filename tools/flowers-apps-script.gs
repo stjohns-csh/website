@@ -19,21 +19,66 @@
  *
  * Check it's live: open the /exec URL in a browser. It should say "Flower names is running."
  *
- * NEW YEAR: nothing to do here. Change the year in give/flowers/occasions.js and the
- * first submission creates a new tab ("Easter 2028"). Last year's tab is left untouched.
+ * ADMIN PANEL: the "Settings" tab in this Sheet. Change a season's Year to start a new year
+ * (the first submission creates a new tab, e.g. "Easter 2028"; last year's tab is left
+ * untouched). Set Open to No to stop taking names. Changes reach the site within a minute.
+ *
+ * ONE ROW PER NAME: each name gets its own row (columns D and E), so you can sort and filter.
+ * Rows from the same submission share an Entry code (column A).
  *
  * MATCHING TO REALM: each season, compare this sheet with the REALM gifts to the
- * flowers fund. Mark column J "Gift received" once the two match. A row with no
+ * flowers fund. Mark column K "Gift received" once the two match. A row with no
  * matching gift after a week or so is worth a friendly nudge.
  */
-var SEASONS = ['Christmas', 'All Saints', 'Easter'];   // must match occasions.js
+var SEASONS = ['Christmas', 'All Saints', 'Easter'];
 var NOTIFY = 'giving@stjcsh.org';            // gets a copy of each submission; '' to turn off
 var REALM_URL = 'https://onrealm.org/stjcsh/-/form/give/flowers';
-var HEADERS = ['Timestamp', 'Season', 'Donor', 'Email', 'Phone', 'Planned amount',
-               'In memory of', 'In thanksgiving / honor of', 'Note', 'Gift received in REALM'];
+var HEADERS = ['Entry', 'Timestamp', 'Season', 'Name', 'In memory / In thanksgiving', 'Donor', 'Email', 'Phone',
+               'Planned amount (first row of entry)', 'Note (first row of entry)', 'Gift received in REALM'];
 
-function doGet() {
+var SETTINGS_TAB = 'Settings';
+var SEASON_KEYS = { 'Christmas': 'christmas', 'All Saints': 'all-saints', 'Easter': 'easter' };
+var DEFAULT_SETTINGS = [['Christmas', 2026, 'Yes', ''], ['All Saints', 2027, 'No', ''], ['Easter', 2027, 'Yes', '']];
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'settings') {
+    var cache = CacheService.getScriptCache(), hit = cache.get('settings');
+    if (!hit) {
+      hit = JSON.stringify({ ok: true, seasons: readSettings_() });
+      cache.put('settings', hit, 60);
+    }
+    return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  }
   return ContentService.createTextOutput('Flower names is running.');
+}
+
+// The Settings tab is the admin panel. Created on first use.
+function settingsSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SETTINGS_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(SETTINGS_TAB, 0);
+    sh.getRange(1, 1, 1, 4).setValues([['Season', 'Year', 'Open for names? (Yes / No)', 'Message on the page (optional)']]).setFontWeight('bold');
+    sh.getRange(2, 1, DEFAULT_SETTINGS.length, 4).setValues(DEFAULT_SETTINGS);
+    sh.getRange(2, 3, DEFAULT_SETTINGS.length, 1).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(['Yes', 'No'], true).setAllowInvalid(false).build());
+    sh.getRange(2, 2, DEFAULT_SETTINGS.length, 1).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireNumberBetween(2026, 2100).setAllowInvalid(false).build());
+    sh.getRange('A7').setValue('HOW TO USE: To start a new year, change the Year. To stop taking names, set Open to No. Changes reach the website within about a minute. Leave the Season names as they are.').setFontStyle('italic');
+    sh.getRange('A8').setValue('The message (column D) shows on that season\u2019s page, for example: Please send names by March 14.').setFontStyle('italic');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 120); sh.setColumnWidth(2, 80); sh.setColumnWidth(3, 190); sh.setColumnWidth(4, 420);
+  }
+  return sh;
+}
+
+function readSettings_() {
+  var sh = settingsSheet_(), last = Math.max(sh.getLastRow(), 2), rows = sh.getRange(2, 1, last - 1, 4).getValues(), out = {};
+  rows.forEach(function (r) {
+    var label = String(r[0]).trim(), key = SEASON_KEYS[label], year = parseInt(r[1], 10);
+    if (!key || !year) return;
+    out[key] = { label: label, year: year, open: String(r[2]).trim().toLowerCase() === 'yes', deadline: String(r[3] || '').trim().slice(0, 200) };
+  });
+  return out;
 }
 
 function doPost(e) {
@@ -49,6 +94,10 @@ function doPost(e) {
     if (SEASONS.indexOf(occasion) < 0 || !/^20\d\d$/.test(year) || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || (!memory && !honor)) {
       return json_({ ok: false, error: 'invalid' });
     }
+    var cfg = readSettings_()[SEASON_KEYS[occasion]];
+    if (cfg && (!cfg.open || String(cfg.year) !== year)) {
+      return json_({ ok: false, error: 'closed' });        // season closed or year changed since the page loaded
+    }
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var tab = occasion + ' ' + year;                 // e.g. "Easter 2027": one tab per season and year
@@ -57,13 +106,26 @@ function doPost(e) {
       sh = ss.insertSheet(tab);
       sh.appendRow(HEADERS);
       sh.setFrozenRows(1);
-      sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
-      sh.getRange('E:E').setNumberFormat('@');
-      sh.getRange('A:A').setNumberFormat('yyyy-mm-dd hh:mm');
-      sh.getRange('G:I').setWrap(true);
-      sh.setColumnWidths(7, 3, 240);
+      sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setWrap(true);
+      sh.getRange('H:H').setNumberFormat('@');                 // keep phone numbers as text
+      sh.getRange('B:B').setNumberFormat('yyyy-mm-dd hh:mm');
+      sh.setColumnWidths(1, 1, 110); sh.setColumnWidths(2, 1, 130); sh.setColumnWidths(4, 1, 220); sh.setColumnWidths(5, 1, 150);
+      sh.setColumnWidths(6, 3, 170); sh.setColumnWidths(9, 2, 150); sh.setColumnWidths(11, 1, 130);
     }
-    sh.appendRow([new Date(), occasion + ' ' + year, name, email, phone, amount, memory, honor, note, '']);
+
+    // One row per name, so the list can be sorted and filtered. Every row of one submission
+    // shares an Entry code and a timestamp. Amount and note go on the first row only, so a
+    // column total is not counted twice.
+    var now = new Date();
+    var entry = Utilities.formatDate(now, 'America/New_York', 'yyMMdd-HHmmss');
+    var rows = [];
+    memory.split('\n').filter(String).forEach(function (n) { rows.push([n, 'In memory']); });
+    honor.split('\n').filter(String).forEach(function (n) { rows.push([n, 'In thanksgiving / honor']); });
+    var out = rows.map(function (r, i) {
+      return [entry, now, occasion + ' ' + year, r[0], r[1], name, email, phone,
+              i === 0 ? amount : '', i === 0 ? note : '', ''];
+    });
+    sh.getRange(sh.getLastRow() + 1, 1, out.length, HEADERS.length).setValues(out);
 
     try { sendConfirmation_(name, email, occasion + ' ' + year, memory, honor); } catch (x) {}
     try { if (NOTIFY) sendNotice_(name, email, occasion + ' ' + year, memory, honor, amount); } catch (x) {}

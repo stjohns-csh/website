@@ -1,18 +1,16 @@
 /* ---------------------------------------------------------------------
-   MEMORIAL FLOWERS: THE ONE FILE TO EDIT EACH SEASON
+   MEMORIAL FLOWERS: DEFAULTS
 
-   To start a new year for a season (the "reset"):
-     1. Change that season's `year`.
-     2. Set `open: true`  (or `false` to close it once the names are in).
-   That is all. The page heading, the confirmation email and the Google Sheet
-   all follow. Each season and year gets its own tab in the Sheet
-   ("Easter 2027", "Easter 2028", ...), so years never mix and old tabs stay put.
+   You do NOT normally edit this file. The year and open/closed setting for each
+   season live in the "Settings" tab of the Google Sheet "Flower Names". Change them
+   there and the website follows within about a minute.
 
-   ENDPOINT is the Google Apps Script web-app URL (tools/flowers-apps-script.gs).
-   `embed` and `realm` are the REALM giving form shown on the page and its plain link.
-   A season can set its own `embed` / `realm` if you ever make a separate REALM form;
-   they all share one for now.
-   `deadline` is optional text, e.g. "Please send names by March 14."
+   This file only supplies the starting values, used if the Sheet can't be reached,
+   plus the connection details:
+     endpoint  the Google Apps Script web-app URL (tools/flowers-apps-script.gs)
+     embed     the REALM giving form shown on the page after names are saved
+     realm     the plain REALM link, shown as a backup under the embedded form
+   A season may set its own `embed` / `realm` if you ever make a separate REALM form.
    --------------------------------------------------------------------- */
 var FLOWERS = {
   endpoint: "https://script.google.com/macros/s/AKfycbxGXhDEl0SliyW3iNAWrfvjjQUsOhNrMBmJgUPjU9zJ_JcJL8vp0_izQzk9_SiK208/exec",

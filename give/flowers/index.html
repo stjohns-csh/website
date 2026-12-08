@@ -105,9 +105,11 @@ We offer them three times a year. Choose a season to share your names, and then 
 <p class="give-note">Questions? Write to <a href="mailto:giving@stjcsh.org">giving@stjcsh.org</a> or call <a href="tel:+15166926368">(516) 692-6368</a>.</p>
 </div></section>
 <script src="/give/flowers/occasions.js"></script>
+<script src="/give/flowers/settings.js"></script>
 <script>
 (function(){
   if (typeof FLOWERS === "undefined") return;
+  flowersSettings(function(){
   var box = document.getElementById("fl-list"); box.textContent = "";
   Object.keys(FLOWERS.seasons).forEach(function (k) {
     var s = FLOWERS.seasons[k], card = document.createElement("div"); card.className = "fl-card";
@@ -118,6 +120,7 @@ We offer them three times a year. Choose a season to share your names, and then 
     if (s.open) { var a = document.createElement("a"); a.className = "button"; a.href = "/give/flowers/" + k + "/"; a.textContent = "Give flowers"; card.appendChild(a); }
     else { var c = document.createElement("span"); c.className = "shut"; c.textContent = "Not open right now"; card.appendChild(c); }
     box.appendChild(card);
+  });
   });
 })();
 </script>
