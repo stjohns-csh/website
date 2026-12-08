@@ -39,7 +39,7 @@
       e.preventDefault(); st.className = "fl-status";
       if (f.website.value) return;
       var v = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
-                memory: f.memory.value.trim(), honor: f.honor.value.trim(), amount: f.amount.value.trim(),
+                memory: f.memory.value.trim(), honor: f.honor.value.trim(),
                 note: f.note.value.trim(), occasion: S.label, year: S.year, page: location.href };
       var bad = { name: v.name.length < 2, email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email), names: !v.memory && !v.honor };
       ["name", "email", "names"].forEach(function (k) { mark(k, bad[k]); });

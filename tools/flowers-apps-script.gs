@@ -27,14 +27,14 @@
  * Rows from the same submission share an Entry code (column A).
  *
  * MATCHING TO REALM: each season, compare this sheet with the REALM gifts to the
- * flowers fund. Mark column K "Gift received" once the two match. A row with no
+ * flowers fund. Mark column J "Gift received" once the two match. A row with no
  * matching gift after a week or so is worth a friendly nudge.
  */
 var SEASONS = ['Christmas', 'All Saints', 'Easter'];
 var NOTIFY = 'giving@stjcsh.org';            // gets a copy of each submission; '' to turn off
 var REALM_URL = 'https://onrealm.org/stjcsh/-/form/give/flowers';
 var HEADERS = ['Entry', 'Timestamp', 'Season', 'Name', 'In memory / In thanksgiving', 'Donor', 'Email', 'Phone',
-               'Planned amount (first row of entry)', 'Note (first row of entry)', 'Gift received in REALM'];
+               'Note (first row of entry)', 'Gift received in REALM'];
 
 var SETTINGS_TAB = 'Settings';
 var SEASON_KEYS = { 'Christmas': 'christmas', 'All Saints': 'all-saints', 'Easter': 'easter' };
@@ -88,7 +88,7 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
 
     var name = clean_(d.name, 200), email = clean_(d.email, 200), phone = clean_(d.phone, 60),
-        amount = clean_(d.amount, 40), occasion = clean_(d.occasion, 80), year = clean_(d.year, 4),
+        occasion = clean_(d.occasion, 80), year = clean_(d.year, 4),
         memory = cleanLines_(d.memory), honor = cleanLines_(d.honor), note = cleanLines_(d.note);
 
     if (SEASONS.indexOf(occasion) < 0 || !/^20\d\d$/.test(year) || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || (!memory && !honor)) {
@@ -110,12 +110,11 @@ function doPost(e) {
       sh.getRange('H:H').setNumberFormat('@');                 // keep phone numbers as text
       sh.getRange('B:B').setNumberFormat('yyyy-mm-dd hh:mm');
       sh.setColumnWidths(1, 1, 110); sh.setColumnWidths(2, 1, 130); sh.setColumnWidths(4, 1, 220); sh.setColumnWidths(5, 1, 150);
-      sh.setColumnWidths(6, 3, 170); sh.setColumnWidths(9, 2, 150); sh.setColumnWidths(11, 1, 130);
+      sh.setColumnWidths(6, 3, 170); sh.setColumnWidths(9, 1, 220); sh.setColumnWidths(10, 1, 130);
     }
 
     // One row per name, so the list can be sorted and filtered. Every row of one submission
-    // shares an Entry code and a timestamp. Amount and note go on the first row only, so a
-    // column total is not counted twice.
+    // shares an Entry code and a timestamp. The note goes on the first row only.
     var now = new Date();
     var entry = Utilities.formatDate(now, 'America/New_York', 'yyMMdd-HHmmss');
     var rows = [];
@@ -123,12 +122,12 @@ function doPost(e) {
     honor.split('\n').filter(String).forEach(function (n) { rows.push([n, 'In thanksgiving / honor']); });
     var out = rows.map(function (r, i) {
       return [entry, now, occasion + ' ' + year, r[0], r[1], name, email, phone,
-              i === 0 ? amount : '', i === 0 ? note : '', ''];
+              i === 0 ? note : '', ''];
     });
     sh.getRange(sh.getLastRow() + 1, 1, out.length, HEADERS.length).setValues(out);
 
     try { sendConfirmation_(name, email, occasion + ' ' + year, memory, honor); } catch (x) {}
-    try { if (NOTIFY) sendNotice_(name, email, occasion + ' ' + year, memory, honor, amount); } catch (x) {}
+    try { if (NOTIFY) sendNotice_(name, email, occasion + ' ' + year, memory, honor); } catch (x) {}
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: 'server' });
@@ -151,10 +150,10 @@ function sendConfirmation_(name, email, occasion, memory, honor) {
                       body: lines.join('\n') });
 }
 
-function sendNotice_(name, email, occasion, memory, honor, amount) {
+function sendNotice_(name, email, occasion, memory, honor) {
   MailApp.sendEmail({ to: NOTIFY, replyTo: email, name: 'Flower names form',
     subject: 'Flower names: ' + name + (occasion ? ' (' + occasion + ')' : ''),
-    body: ['From: ' + name + ' <' + email + '>', 'Planned amount: ' + (amount || 'not given'), '',
+    body: ['From: ' + name + ' <' + email + '>', '',
            'In memory of:', memory || '(none)', '', 'In thanksgiving / honor of:', honor || '(none)'].join('\n') });
 }
 
