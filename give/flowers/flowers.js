@@ -1,0 +1,54 @@
+/* Memorial flowers form. Season and year come from occasions.js. */
+(function () {
+  var page = document.getElementById("fl-page");
+  if (!page || typeof FLOWERS === "undefined") return;
+  var key = page.getAttribute("data-season");
+  var S = FLOWERS.seasons[key];
+  if (!S) return;
+  var title = S.label + " " + S.year;
+  var realm = S.realm || FLOWERS.realm;
+
+  document.getElementById("fl-title").textContent = "Flowers for " + title;
+  var dl = document.getElementById("fl-deadline");
+  if (dl && S.deadline) { dl.textContent = S.deadline; dl.hidden = false; }
+  document.getElementById("fl-realm").href = realm;
+
+  if (!S.open) {
+    document.getElementById("fl-wrap").style.display = "none";
+    document.getElementById("fl-steps").style.display = "none";
+    var c = document.getElementById("fl-closed"); c.style.display = "block";
+    document.getElementById("fl-closed-title").textContent = "Names for " + title + " are not being collected right now.";
+    return;
+  }
+
+  var f = document.getElementById("fl"), go = document.getElementById("fl-go"), st = document.getElementById("fl-status");
+  function mark(k, bad) { var el = f.querySelector('[data-f="' + k + '"]'); if (el) el.classList.toggle("invalid", bad); }
+  function fail(msg) { st.textContent = msg; st.className = "fl-status show"; go.disabled = false; go.textContent = "Save names & continue to give"; }
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); st.className = "fl-status";
+    if (f.website.value) return;
+    var v = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+              memory: f.memory.value.trim(), honor: f.honor.value.trim(), amount: f.amount.value.trim(),
+              note: f.note.value.trim(), occasion: S.label, year: S.year, page: location.href };
+    var bad = { name: v.name.length < 2, email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email), names: !v.memory && !v.honor };
+    ["name", "email", "names"].forEach(function (k) { mark(k, bad[k]); });
+    if (bad.name || bad.email || bad.names) {
+      var first = bad.name ? "name" : bad.email ? "email" : "memory";
+      var el = f.querySelector('[data-f="' + first + '"]'); el.scrollIntoView({ behavior: "smooth", block: "center" });
+      var i = el.querySelector("input,textarea"); if (i) i.focus(); return;
+    }
+    if (!FLOWERS.endpoint || FLOWERS.endpoint.indexOf("http") !== 0) { fail("This form isn’t connected yet. Please write to giving@stjcsh.org with your names."); return; }
+    go.disabled = true; go.textContent = "Saving…";
+    fetch(FLOWERS.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(v) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error("failed");
+        document.getElementById("fl-wrap").classList.add("fl-on");
+        document.getElementById("fl-done").scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .catch(function () { fail("Sorry, that didn’t go through. Please try again, or write to giving@stjcsh.org with your names."); });
+  });
+  ["name", "email"].forEach(function (k) { f[k].addEventListener("input", function () { mark(k, false); }); });
+  ["memory", "honor"].forEach(function (k) { f[k].addEventListener("input", function () { mark("names", false); }); });
+})();

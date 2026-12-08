@@ -1,0 +1,31 @@
+.fl-steps{list-style:none;margin:0 0 2em;padding:0;display:grid;gap:14px;max-width:64ch}
+.fl-steps li{display:flex;gap:14px;align-items:flex-start}
+.fl-steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fl-steps p{margin:0}
+.fl-form{max-width:640px}
+.fl-form .field{margin:0 0 22px;border:0;padding:0}
+.fl-form label{display:block;font-weight:700;color:var(--blue);margin:0 0 6px;font-size:1rem}
+.fl-form .req{color:#9b2c1f}
+.fl-form input[type=text],.fl-form input[type=email],.fl-form input[type=tel],.fl-form textarea{width:100%;font:inherit;font-size:1.05rem;padding:13px;border:1px solid #c9d3de;border-radius:6px;background:#fff;color:var(--ink)}
+.fl-form textarea{min-height:120px;resize:vertical}
+.fl-form input:focus-visible,.fl-form textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--blue)}
+.fl-form .hint{font-size:.9rem;color:var(--soft);margin:6px 0 0}
+.fl-form .err{color:#9b2c1f;font-size:.9rem;margin:6px 0 0;display:none}
+.fl-form .invalid .err{display:block}
+.fl-form .invalid input,.fl-form .invalid textarea{border-color:#9b2c1f}
+.fl-form button{font:inherit;font-weight:700;font-size:.9rem;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--blue);border:0;padding:16px 32px;cursor:pointer}
+.fl-form button:hover{background:var(--blue-dark)}
+.fl-form button:disabled{opacity:.6;cursor:wait}
+.fl-form .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.fl-status{margin:16px 0 0;padding:12px 14px;display:none;background:#fbeceb;color:#9b2c1f;max-width:640px}
+.fl-status.show{display:block}
+.fl-done{display:none;max-width:640px;border:1px solid var(--rule);border-left:5px solid var(--blue);padding:26px 28px;background:#FAF7EF}
+.fl-done h3{font-family:var(--display);font-size:1.9rem;color:var(--blue);margin:0 0 .4em}
+.fl-done .note{font-size:.95rem;color:var(--soft)}
+.fl-on form{display:none}.fl-on .fl-done{display:block}
+.fl-closed{display:none;max-width:64ch;border-left:5px solid var(--teal);padding:6px 0 6px 20px}
+.fl-list{display:grid;gap:18px;max-width:700px;margin:0 0 1.5em}
+.fl-card{border:1px solid var(--rule);padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fl-card h3{font-family:var(--display);font-size:1.7rem;color:var(--blue);margin:0}
+.fl-card p{margin:0;color:var(--soft);font-size:.95rem}
+.fl-card .shut{font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
