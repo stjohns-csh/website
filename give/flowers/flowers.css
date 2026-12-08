@@ -29,9 +29,11 @@
 
 .fl-steps li.is-done .n{background:var(--teal);color:var(--blue-dark)}
 .fl-steps li.is-done p{color:var(--soft)}
-.fl-done{display:none;max-width:480px;margin:0 auto;padding:6px 0 0;text-align:center}
+.fl-done{display:none;max-width:480px;margin:0;padding:6px 0 0;text-align:left;border:0;background:none}
 .fl-done h3{font-family:var(--display);font-size:2rem;line-height:1.15;color:var(--blue);margin:0 0 .3em}
 .fl-done .recap{font-size:.95rem;color:var(--soft);margin:0 0 .9em}
 .fl-done .lead{margin:0 0 .6em}
-.fl-done #fl-embed{display:flex;justify-content:center;margin:0 0 1.2em}
+.fl-done #fl-embed{display:flex;justify-content:flex-start;margin:0 0 1.2em}
+.fl-done #fl-embed{margin-left:-14px}
+.fl-done #fl-embed iframe{border:0;width:100%!important;max-width:340px}
 .fl-done .note{font-size:.88rem;color:var(--soft);margin:0}
