@@ -19,7 +19,7 @@
 .fl-form .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 .fl-status{margin:16px 0 0;padding:12px 14px;display:none;background:#fbeceb;color:#9b2c1f;max-width:640px}
 .fl-status.show{display:block}
-.fl-done{display:none;max-width:640px;border:1px solid var(--rule);border-left:5px solid var(--blue);padding:26px 28px;background:#FAF7EF}
+.fl-done{display:none;max-width:760px;border:1px solid var(--rule);border-left:5px solid var(--blue);padding:26px 28px;background:#FAF7EF}
 .fl-done h3{font-family:var(--display);font-size:1.9rem;color:var(--blue);margin:0 0 .4em}
 .fl-done .note{font-size:.95rem;color:var(--soft)}
 .fl-on form{display:none}.fl-on .fl-done{display:block}

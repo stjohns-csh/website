@@ -12,10 +12,13 @@
   var dl = document.getElementById("fl-deadline");
   if (dl && S.deadline) { dl.textContent = S.deadline; dl.hidden = false; }
   document.getElementById("fl-realm").href = realm;
+  var embed = document.getElementById("fl-embed");
+  if (embed) embed.setAttribute("data-embed-giving-form-url", S.embed || FLOWERS.embed);
 
   if (!S.open) {
     document.getElementById("fl-wrap").style.display = "none";
     document.getElementById("fl-steps").style.display = "none";
+    if (embed) embed.parentNode.removeChild(embed);
     var c = document.getElementById("fl-closed"); c.style.display = "block";
     document.getElementById("fl-closed-title").textContent = "Names for " + title + " are not being collected right now.";
     return;
