@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Funeral Services &mdash; St. John&#x27;s Episcopal Church</title>
-<meta name="description" content="St. John&#x27;s Episcopal Church, Cold Spring Harbor. Worship Sundays at 8 and 10 a.m.">
+<meta name="description" content="Planning a funeral at St. John&#x27;s Episcopal Church, Cold Spring Harbor: first steps, the service, readings and hymns, burial, and a planning form.">
 <!-- head-meta:start -->
 <link rel="canonical" href="https://stjcsh.org/worship/funeral-services/">
 
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="St. John&#x27;s Episcopal Church">
 <meta property="og:title" content="Funeral Services &mdash; St. John&#x27;s Episcopal Church">
-<meta property="og:description" content="St. John&#x27;s Episcopal Church, Cold Spring Harbor. Worship Sundays at 8 and 10 a.m.">
+<meta property="og:description" content="Planning a funeral at St. John&#x27;s Episcopal Church, Cold Spring Harbor: first steps, the service, readings and hymns, burial, and a planning form.">
 <meta property="og:url" content="https://stjcsh.org/worship/funeral-services/">
 <meta property="og:image" content="https://stjcsh.org/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Funeral Services &mdash; St. John&#x27;s Episcopal Church">
-<meta name="twitter:description" content="St. John&#x27;s Episcopal Church, Cold Spring Harbor. Worship Sundays at 8 and 10 a.m.">
+<meta name="twitter:description" content="Planning a funeral at St. John&#x27;s Episcopal Church, Cold Spring Harbor: first steps, the service, readings and hymns, burial, and a planning form.">
 <meta name="twitter:image" content="https://stjcsh.org/assets/og-image.jpg">
 
 <!-- Browser tab and home-screen icons -->
@@ -35,6 +35,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Funeral planning page only */
+.fp-paths{margin:34px 0 0;max-width:820px}
+.fp-paths .card{background:var(--warm);padding:26px 28px}
+.fp-paths .card .button{margin-top:.6em}
+.fp-print{margin:28px 0 0;color:var(--soft);font-size:1rem}
+.fp-acc{max-width:64ch}
+.fp-acc .acc-body h3{font-size:1.3rem;margin-top:1.2em}
+.fp-acc .acc-body>h3:first-child{margin-top:0}
+.fp-list a{text-decoration:none}
+.fp-list a:hover strong,.fp-list a:focus-visible strong{text-decoration:underline}
+.fp-list .fp-nolink{padding-left:0;text-indent:0}
+.fp-nolink .fp-reading{border-top:0}
+.fp-nolink .fp-reading>summary{padding:0;margin-left:1.1em}
+.fp-list{list-style:none;margin:0 0 1.4em;padding:0}
+.fp-list li{padding:.28em 0 .28em 1.2em;text-indent:-1.2em;border-top:1px solid var(--rule)}
+.fp-list li:first-child{border-top:0}
+.fp-list strong{color:var(--blue);margin-right:.35em}
+.fp-hymns li{padding-left:3.2em;text-indent:-3.2em}
+.fp-hymns strong{display:inline-block;width:2.85em;text-indent:0;margin-right:0}
+.fp-reading{border-top:1px solid var(--rule)}
+.fp-reading>summary{cursor:pointer;padding:.5em 0;list-style-position:outside;margin-left:1.1em}
+.fp-reading>summary strong{color:var(--blue);margin-right:.35em}
+.fp-reading>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fp-text{padding:.4em 0 1em 1.1em}
+.fp-text p{margin:0 0 .8em}
+.fp-text .fp-pv{margin:0 0 .45em;padding-left:1.3em;text-indent:-1.3em}
+.fp .sc{font-variant:small-caps;letter-spacing:.02em}
+.fp-note{color:var(--soft);font-size:.95rem}
+.fp .acc-group{margin-top:1.6em}
+.fp-fees{width:100%;border-collapse:collapse;margin:0 0 1.2em;border-top:1px solid var(--ink)}
+.fp-fees th,.fp-fees td{padding:.75em 0;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+.fp-fees th span{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
+.fp-fees td{text-align:right;font-weight:700;white-space:nowrap;padding-left:1em}
+#fp-form label,#fp-form legend{display:block;font-weight:700;color:var(--blue-dark);margin:1.1em 0 .35em;padding:0;font-size:1rem}
+#fp-form input[type=text],#fp-form input[type=tel],#fp-form input[type=email],#fp-form textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid #cfc8b4;border-radius:6px;background:#fff;color:var(--ink)}
+#fp-form input:focus-visible,#fp-form textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--blue)}
+#fp-form fieldset{border:0;margin:0;padding:0}
+#fp-form .fp-opt{font-weight:400;color:var(--ink);margin:.2em 0;display:flex;gap:.6em;align-items:baseline}
+#fp-form .fp-opt input{flex:none;width:1.1em;height:1.1em;accent-color:var(--blue)}
+.fp-two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+#fp-form button{border:0;cursor:pointer;margin-top:1.4em}
+#fp-form button:disabled{opacity:.6;cursor:wait}
+.fp-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.fp-status{color:#9b2c1f;margin:.6em 0 0}
+.fp-thanks h3{margin-top:.4em}
+@media (max-width:600px){.fp-two{grid-template-columns:1fr}}
+@media print{.siteheader,footer,.fp-paths .button,#fp-send{display:none}}
+</style>
 </head>
 <body>
 <div class="topblock">
@@ -92,23 +141,301 @@
 </div></div>
 </header>
 <div class="subhero" style="background-image:url(/assets/funerals.jpg)"><div class="wrap"><h1>Funeral Services</h1></div></div>
-<main>
+<main class="fp">
 <section><div class="wrap"><div class="prose">
 <p><em>Lord Jesus Christ, by your death you took away the sting of death: Grant to us, your servants, so to follow in
 faith where you have led the way, that we may at length fall asleep peacefully in you and wake up in your likeness;
 for your tender mercies&rsquo; sake. Amen.</em><br>
-&mdash; <em>The Book of Common Prayer</em>, Burial of the Dead, Rite II, p.&nbsp;504</p>
-<h3>When a death is near</h3>
-<p>When death is imminent, it is important to notify the office or the clergy directly as soon as possible. Even if
-someone&rsquo;s final moments may be uncertain, the clergy should be called so that comfort, prayers, and other
-rites can be arranged.</p>
-<p>Priests and lay people at St. John&rsquo;s are always ready to visit or offer Holy Communion at home for anyone
-who is too sick to come to church.</p>
-<p>St. John&rsquo;s uses the funeral services found in <em>The Book of Common Prayer</em> &mdash; Rite I, p.&nbsp;469,
-or Rite II, p.&nbsp;491.</p>
-<p><strong>Please do not hesitate to call at any hour: <a href="tel:+15166926368">(516) 692-6368</a>.</strong></p>
-<p><a href="https://stjohns-pages-archive.netlify.app/pages/funeral-services.html">Read the full page in our archive &rarr;</a></p>
-</div></div></section></main>
+&mdash; <em>The Book of Common Prayer</em>, p.&nbsp;504</p>
+<p>When someone you love has died, or when you are thinking ahead to your own death, there is a great deal to decide
+and very little strength for deciding it. This page is meant to make that easier. Nothing here needs to be settled
+before you speak with us. The clergy will sit down with you, listen, and help you plan a service that gives thanks
+for a life and entrusts it to God.</p>
+<p><strong>Please call at any hour: <a href="tel:+15166926368">(516) 692-6368</a>.</strong></p>
+</div>
+<div class="duo fp-paths">
+<div class="card"><p class="k">A death is near, or has come</p>
+<p>What to do first, and how we plan the service together.</p>
+<p><a class="button" href="#first-steps">First steps</a></p></div>
+<div class="card"><p class="k">Planning ahead</p>
+<p>Putting your own wishes on file is a gift to those you love.</p>
+<p><a class="button" href="#planning-ahead">Plan ahead</a></p></div>
+</div>
+<p class="fp-print">Prefer paper? <a href="/assets/funeral-planning-guide.pdf">Download the printed guide</a> and the
+<a href="/assets/funeral-planning-form.pdf">planning form</a>, or ask the parish office for a copy.</p>
+</div></section>
+
+<section id="guide"><div class="wrap"><div class="fp-acc">
+<details class="accordion" id="first-steps"><summary>First steps</summary><div class="acc-body prose">
+<p>Call us as soon as it seems that death is approaching, even if the timing is uncertain. A priest will come to pray
+with the one who is dying and with the family, at home or in the hospital. No one should have to keep that watch
+alone.</p>
+<h3>1. Call the clergy</h3>
+<p><a href="tel:+15166926368">(516) 692-6368</a>, at any hour. We would rather be called too early than too late.</p>
+<h3>2. Choose a funeral home</h3>
+<p>The funeral director cares for the body, files the necessary papers, and works with us on the day and time.
+Please settle the date with the church before it is announced.</p>
+<h3>3. Meet with the clergy</h3>
+<p>Together we plan the service: the readings, the hymns, and those who will take part. The
+<a href="#planning-form">planning form</a> below is a good place to begin.</p>
+<h3>4. Let the parish help</h3>
+<p>The office prepares the service leaflet, and the people of St. John&rsquo;s will hold you in prayer.</p>
+</div></details>
+<details class="accordion" id="the-service"><summary>What a funeral is in the Episcopal Church</summary><div class="acc-body prose">
+<p><em>The Book of Common Prayer</em> calls the burial service an Easter liturgy. It finds all its meaning in the
+resurrection: because Jesus was raised from the dead, we too shall be raised. The service is marked by joy, and it
+makes room for grief. The love we have for one another in Christ brings deep sorrow when we are parted by death.</p>
+<p>So a funeral is first of all worship. We give thanks for a life, we commend the one who has died to God, and we
+hear again the promise that nothing can separate us from the love of God.</p>
+<p>Baptized Christians are properly buried from the church, at a time when the congregation can be present. Burial
+and cremation are both fully accepted. A coffin or an urn may be present; a coffin is closed before the service and
+may be covered with a pall.</p>
+</div></details>
+<details class="accordion" id="shape"><summary>The shape of the service</summary><div class="acc-body prose">
+<p>St. John&rsquo;s uses The Burial of the Dead from <em>The Book of Common Prayer</em>: Rite I (p.&nbsp;469), in
+traditional language, or Rite II (p.&nbsp;491), in contemporary language. Either may include Holy Communion.</p>
+<p><strong>The gathering.</strong> The priest leads the body or ashes into the church, saying the ancient anthems:
+&ldquo;I am the resurrection and the life.&rdquo;</p>
+<p><strong>The Word of God.</strong> Readings from Scripture, a psalm, the Gospel, and a homily.</p>
+<p><strong>The prayers.</strong> The Apostles&rsquo; Creed, and prayers for the one who has died and for all who mourn.</p>
+<p><strong>Holy Communion.</strong> When the Eucharist is celebrated, all are welcome at the table.</p>
+<p><strong>The commendation and committal.</strong> We commend our brother or sister to God. At the grave or
+columbarium, then or on another day, the body or ashes are laid to rest.</p>
+</div></details>
+
+<details class="accordion" id="readings"><summary>Choosing the readings</summary><div class="acc-body prose">
+<p>The Prayer Book appoints the passages below. Each reference opens that chapter in the New Revised Standard Version at the Bible Society&rsquo;s website. You may choose one from each group, or
+fewer. Family members and friends are welcome to read the lessons and to lead the psalm; the Gospel is read by a
+priest or deacon.</p>
+<p class="acc-group">From the Old Testament</p>
+<ul class="fp-list">
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Isaiah/25/" target="_blank" rel="noopener"><strong>Isaiah 25:6&ndash;9</strong></a> He will swallow up death for ever</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Isaiah/61/" target="_blank" rel="noopener"><strong>Isaiah 61:1&ndash;3</strong></a> To comfort those who mourn</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Lamentations/3/" target="_blank" rel="noopener"><strong>Lamentations 3:22&ndash;26, 31&ndash;33</strong></a> The Lord is good to those who wait for him</li>
+<li class="fp-nolink"><details class="fp-reading"><summary><strong>Wisdom 3:1&ndash;5, 9</strong> The souls of the righteous are in the hand of God</summary><div class="fp-text"><p>But the souls of the righteous are in the hand of God, and there shall no torment touch them. In the sight of the unwise they seemed to die: and their departure is taken for misery, And their going from us to be utter destruction: but they are in peace.</p><p>For though they be punished in the sight of men, yet is their hope full of immortality. And having been a little chastised, they shall be greatly rewarded: for God proved them, and found them worthy for himself.</p><p>They that put their trust in him shall understand the truth: and such as be faithful in love shall abide with him: for grace and mercy is to his saints, and he hath care for his elect.</p><p class="fp-note">From the Apocrypha, given here in the King James Version.</p></div></details></li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Job/19/" target="_blank" rel="noopener"><strong>Job 19:21&ndash;27a</strong></a> I know that my Redeemer lives</li>
+</ul>
+<p class="acc-group">Psalms</p>
+<ul class="fp-list">
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/23/" target="_blank" rel="noopener"><strong>Psalm 23</strong></a> The Lord is my shepherd</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/27/" target="_blank" rel="noopener"><strong>Psalm 27</strong></a> The Lord is my light and my salvation</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/42/" target="_blank" rel="noopener"><strong>Psalm 42:1&ndash;7</strong></a> As the deer longs for the water-brooks</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/46/" target="_blank" rel="noopener"><strong>Psalm 46</strong></a> God is our refuge and strength</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/90/" target="_blank" rel="noopener"><strong>Psalm 90:1&ndash;12</strong></a> Lord, you have been our refuge</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/106/" target="_blank" rel="noopener"><strong>Psalm 106:1&ndash;5</strong></a> Give thanks to the Lord, for he is good</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/116/" target="_blank" rel="noopener"><strong>Psalm 116</strong></a> I love the Lord, because he has heard my voice</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/121/" target="_blank" rel="noopener"><strong>Psalm 121</strong></a> I lift up my eyes to the hills</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/130/" target="_blank" rel="noopener"><strong>Psalm 130</strong></a> Out of the depths have I called to you</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/139/" target="_blank" rel="noopener"><strong>Psalm 139:1&ndash;11</strong></a> Lord, you have searched me out and known me</li>
+</ul>
+<p class="acc-group">From the New Testament</p>
+<ul class="fp-list">
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Romans/8/" target="_blank" rel="noopener"><strong>Romans 8:14&ndash;19, 34&ndash;35, 37&ndash;39</strong></a> The glory that shall be revealed</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/1Corinthians/15/" target="_blank" rel="noopener"><strong>1 Corinthians 15:20&ndash;26, 35&ndash;38, 42&ndash;44, 53&ndash;58</strong></a> The imperishable body</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/2Corinthians/4/" target="_blank" rel="noopener"><strong>2 Corinthians 4:16&ndash;5:9</strong></a> Things that are unseen are eternal</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/1John/3/" target="_blank" rel="noopener"><strong>1 John 3:1&ndash;2</strong></a> We shall be like him</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Revelation/7/" target="_blank" rel="noopener"><strong>Revelation 7:9&ndash;17</strong></a> God will wipe away every tear</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Revelation/21/" target="_blank" rel="noopener"><strong>Revelation 21:2&ndash;7</strong></a> Behold, I make all things new</li>
+</ul>
+<p class="acc-group">The Gospel</p>
+<ul class="fp-list">
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/5/" target="_blank" rel="noopener"><strong>John 5:24&ndash;27</strong></a> He who believes has everlasting life</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/6/" target="_blank" rel="noopener"><strong>John 6:37&ndash;40</strong></a> All that the Father gives me will come to me</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/10/" target="_blank" rel="noopener"><strong>John 10:11&ndash;16</strong></a> I am the good shepherd</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/11/" target="_blank" rel="noopener"><strong>John 11:21&ndash;27</strong></a> I am the resurrection and the life</li>
+<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/14/" target="_blank" rel="noopener"><strong>John 14:1&ndash;6</strong></a> In my Father&rsquo;s house are many mansions</li>
+</ul>
+<p>If another passage of Scripture was especially dear to the one who has died, tell the clergy. There is usually a
+way to include it.</p>
+</div></details>
+
+<details class="accordion" id="hymns"><summary>Hymns we recommend</summary><div class="acc-body prose">
+<p>Hymns are the congregation&rsquo;s own voice in the service. These, from <em>The Hymnal 1982</em>, are well known
+and well suited to a funeral. Most services have three or four.</p>
+<p><a class="button" href="https://www.youtube.com/playlist?list=PLBYUeknNVpwRjWwtv9ErMXqJCPJ1722S3">Hear these hymns on YouTube</a></p>
+<p class="acc-group">At the entrance</p>
+<ul class="fp-list fp-hymns">
+<li><strong>208</strong> The strife is o&rsquo;er</li>
+<li><strong>287</strong> For all the saints</li>
+<li><strong>388</strong> O worship the King, all glorious above</li>
+<li><strong>390</strong> Praise to the Lord, the Almighty</li>
+<li><strong>526</strong> Let saints on earth in concert sing</li>
+<li><strong>637</strong> How firm a foundation</li>
+<li><strong>680</strong> O God, our help in ages past</li>
+<li><strong>688</strong> A mighty fortress is our God</li>
+<li><strong>690</strong> Guide me, O thou great Jehovah</li>
+</ul>
+<p class="acc-group">At the readings</p>
+<ul class="fp-list fp-hymns">
+<li><strong>447</strong> The Christ who died but rose again</li>
+<li><strong>482</strong> Lord of all hopefulness, Lord of all joy</li>
+<li><strong>635</strong> If thou but trust in God to guide thee</li>
+<li><strong>669</strong> Commit thou all that grieves thee</li>
+</ul>
+<p class="acc-group">At the offertory and Communion</p>
+<ul class="fp-list fp-hymns">
+<li><strong>335</strong> I am the bread of life</li>
+<li><strong>448</strong> O love, how deep, how broad, how high</li>
+<li><strong>645</strong> The King of love my shepherd is</li>
+<li><strong>662</strong> Abide with me, fast falls the eventide</li>
+<li><strong>671</strong> Amazing grace, how sweet the sound</li>
+</ul>
+<p class="acc-group">At the close</p>
+<ul class="fp-list fp-hymns">
+<li><strong>356</strong> May choirs of angels lead you</li>
+<li><strong>358</strong> Christ the Victorious, give to your servants rest</li>
+<li><strong>492</strong> Sing, ye faithful, sing with gladness</li>
+<li><strong>618</strong> Ye watchers and ye holy ones</li>
+<li><strong>620</strong> Jerusalem, my happy home</li>
+<li><strong>623</strong> O what their joy and their glory must be</li>
+<li><strong>624</strong> Jerusalem the golden</li>
+<li><strong>625</strong> Ye holy angels bright</li>
+<li><strong>608</strong> Eternal Father, strong to save</li>
+</ul>
+<p>Our musicians are glad to help you choose, and to talk with you about a soloist or any other music you have in
+mind. The parish office will put you in touch.</p>
+</div></details>
+
+<details class="accordion" id="people"><summary>Those who take part</summary><div class="acc-body prose">
+<p><strong>Readers.</strong> Family members or friends may read the lessons and lead the psalm. Choose people who are
+comfortable reading aloud.</p>
+<p><strong>Pallbearers and ushers.</strong> You may name pallbearers, and friends to greet people at the door and
+hand out the service leaflet.</p>
+<p><strong>Remembrances.</strong> The homily proclaims the hope of the resurrection and gives thanks for the one who
+has died. If the family wishes, a brief spoken remembrance may also be offered; the clergy will help you decide
+where it fits. Many families find that the reception is the best place for longer tributes.</p>
+<p><strong>Other clergy.</strong> If you would like another priest or minister to take part, please speak with the
+rector, who will gladly extend the invitation.</p>
+</div></details>
+
+<details class="accordion" id="practical"><summary>Practical matters</summary><div class="acc-body prose">
+<p><strong>The service leaflet.</strong> The parish office prepares and prints the order of service from the choices
+you make with the clergy. If you would like a photograph on the cover, please send one to the office.</p>
+<p><strong>Flowers.</strong> Flowers at the altar are welcome. Please speak with the parish office before you order,
+so that the arrangements suit the church.</p>
+<p><strong>A reception.</strong> Many families receive friends at the church after the service. The office can tell
+you about the space, the timing and the catering.</p>
+<p><strong>Memorial gifts.</strong> Some families invite gifts to a charity, or to St. John&rsquo;s, in place of
+flowers. We are glad to suggest wording for the obituary.</p>
+<p><strong>Those far away.</strong> If relatives cannot travel, ask us about sharing the service online.</p>
+<p><strong>Offerings and fees.</strong> There are fees for the musicians and for burial, and there are suggested
+offerings to the church. All of these are invoiced to the family or to the estate.</p>
+</div></details>
+<details class="accordion" id="burial"><summary>Burial and the Memorial Cemetery</summary><div class="acc-body prose">
+<h3>The Memorial Cemetery of St. John&rsquo;s Church</h3>
+<p>Our cemetery lies about a mile west of the church, at 1704 Route 25A in Laurel Hollow. It was founded in 1862,
+and its landscape was designed by the Olmsted Brothers.</p>
+<p>Burial plots are available to members of St. John&rsquo;s and to the children of those already buried there.
+Alongside traditional graves there is a columbarium near the chapel for cremated remains, and a garden where ashes
+may be scattered.</p>
+<p>To ask about a plot or a niche, call the cemetery office at <a href="tel:+15166926748">(516) 692-6748</a>, or
+write to <a href="mailto:cemetery@stjcsh.org">cemetery@stjcsh.org</a>. Brian Pierce, the superintendent, will tell
+you what is available and what it costs. There is more at
+<a href="https://cemetery.stjcsh.org">cemetery.stjcsh.org</a>.</p>
+<h3>The committal</h3>
+<p>The short service at the grave may follow the funeral directly, or be held privately on another day. The clergy
+of St. John&rsquo;s are glad to officiate at burials in other cemeteries too. Military honors are arranged through
+the funeral director.</p>
+</div></details>
+<details class="accordion" id="planning-ahead"><summary>Planning ahead</summary><div class="acc-body prose">
+<p>Making your wishes known ahead of time is a kindness. It spares your family from guessing in the first days of
+grief, and it lets you say what you believe through the readings and hymns you choose.</p>
+<p>The Prayer Book asks the clergy to remind everyone, while in health, to make a will, to provide for their
+families, and, if they are able, to leave something for religious and charitable uses.</p>
+<p><strong>Complete the planning form</strong> and give a copy to the parish office. It is kept on file, and you may
+change it at any time.</p>
+<p><strong>Make a will,</strong> and name someone to make medical decisions for you if you cannot.</p>
+<p><strong>Tell your family</strong> where these papers are. Do not leave your funeral wishes only in your will,
+which is often read after the funeral.</p>
+<p>The clergy are always glad to talk any of this through with you.</p>
+</div></details>
+<details class="accordion" id="planning-form"><summary>The planning form</summary><div class="acc-body prose">
+<p>Fill in as much or as little as you can. Nothing here is final until you have talked with the clergy, and
+anything may be changed later. If you would rather write by hand,
+<a href="/assets/funeral-planning-form.pdf">print the form</a> and return it to the parish office.</p>
+
+<form id="fp-form" name="funeral-planning" method="POST" data-netlify="true" netlify-honeypot="website" action="/worship/funeral-services/">
+<input type="hidden" name="form-name" value="funeral-planning">
+<p class="fp-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+
+<fieldset><legend>This form records</legend>
+<label class="fp-opt"><input type="radio" name="purpose" value="My own wishes, to keep on file" required> my own wishes, to keep on file</label>
+<label class="fp-opt"><input type="radio" name="purpose" value="Plans for a funeral now being arranged"> plans for a funeral now being arranged</label>
+</fieldset>
+
+<h3>The person whose funeral this is</h3>
+<label for="fp-name">Full name</label><input id="fp-name" type="text" name="full-name" required>
+<div class="fp-two">
+<div><label for="fp-dob">Date of birth</label><input id="fp-dob" type="text" name="date-of-birth"></div>
+<div><label for="fp-dod">Date of death, if this applies</label><input id="fp-dod" type="text" name="date-of-death"></div>
+</div>
+
+<h3>The person completing this form</h3>
+<div class="fp-two">
+<div><label for="fp-cname">Your name</label><input id="fp-cname" type="text" name="contact-name" autocomplete="name" required></div>
+<div><label for="fp-rel">Relationship</label><input id="fp-rel" type="text" name="relationship"></div>
+</div>
+<div class="fp-two">
+<div><label for="fp-tel">Telephone</label><input id="fp-tel" type="tel" name="telephone" autocomplete="tel" required></div>
+<div><label for="fp-email">Email</label><input id="fp-email" type="email" name="email" autocomplete="email"></div>
+</div>
+
+<h3>Funeral home and burial</h3>
+<label for="fp-fh">Funeral home, and its telephone if you have it</label><input id="fp-fh" type="text" name="funeral-home">
+<fieldset><legend>There will be</legend>
+<label class="fp-opt"><input type="radio" name="disposition" value="Burial of the body"> burial of the body</label>
+<label class="fp-opt"><input type="radio" name="disposition" value="Cremation"> cremation</label>
+<label class="fp-opt"><input type="radio" name="disposition" value="Not yet decided"> not yet decided</label>
+</fieldset>
+<label for="fp-cem">Place of burial, and plot or niche if known</label><input id="fp-cem" type="text" name="place-of-burial" placeholder="The Memorial Cemetery of St. John&rsquo;s Church, or another">
+
+<h3>The service</h3>
+<fieldset><legend>Rite</legend>
+<label class="fp-opt"><input type="radio" name="rite" value="Rite I"> Rite I, traditional language</label>
+<label class="fp-opt"><input type="radio" name="rite" value="Rite II"> Rite II, contemporary language</label>
+<label class="fp-opt"><input type="radio" name="rite" value="The clergy may choose"> the clergy may choose</label>
+</fieldset>
+<fieldset><legend>Holy Communion</legend>
+<label class="fp-opt"><input type="radio" name="communion" value="Yes"> yes</label>
+<label class="fp-opt"><input type="radio" name="communion" value="No"> no</label>
+<label class="fp-opt"><input type="radio" name="communion" value="The clergy may choose"> the clergy may choose</label>
+</fieldset>
+<label for="fp-when">Preferred day and time, if a funeral is now being arranged</label><input id="fp-when" type="text" name="preferred-day-time">
+
+<h3>Readings and hymns</h3>
+<label for="fp-read">Readings, and who might read them</label><textarea id="fp-read" name="readings" rows="4"></textarea>
+<label for="fp-hymns">Hymns and other music</label><textarea id="fp-hymns" name="hymns" rows="4"></textarea>
+
+<h3>People and arrangements</h3>
+<label for="fp-people">Pallbearers, ushers, and anyone who might offer a remembrance</label><textarea id="fp-people" name="people" rows="3"></textarea>
+<fieldset><legend>Reception</legend>
+<label class="fp-opt"><input type="radio" name="reception" value="At St. John's"> at St. John&rsquo;s</label>
+<label class="fp-opt"><input type="radio" name="reception" value="Elsewhere"> elsewhere</label>
+<label class="fp-opt"><input type="radio" name="reception" value="None"> none</label>
+</fieldset>
+<label for="fp-gifts">Memorial gifts in place of flowers, to</label><input id="fp-gifts" type="text" name="memorial-gifts">
+<label for="fp-else">Anything else we should know</label><textarea id="fp-else" name="anything-else" rows="4"></textarea>
+
+<p><button type="submit" class="button" id="fp-send">Send to the parish office</button></p>
+<p class="fp-status" id="fp-status" role="status" aria-live="polite"></p>
+</form>
+<div class="fp-thanks" id="fp-thanks" hidden>
+<h3>Thank you.</h3>
+<p>Your form has reached the parish office, and one of the clergy will be in touch. If a death has occurred or is
+near, please also call us now at <a href="tel:+15166926368">(516) 692-6368</a>.</p>
+</div>
+</div></details>
+</div></div></section>
+
+<section id="contacts"><div class="wrap">
+<h2>Whom to call</h2>
+<div class="roster">
+<p class="person"><span class="n">The Very Rev. Gideon L. K. Pollach</span><span class="r">Rector</span><span class="c"><a href="tel:+15166926368">(516) 692-6368</a>, ext. 1 &middot; <a href="mailto:gideon@stjcsh.org">gideon@stjcsh.org</a></span></p>
+<p class="person"><span class="n">Kimberly Gough</span><span class="r">Parish Administrator</span><span class="c"><a href="tel:+15166926368">(516) 692-6368</a>, ext. 10 &middot; <a href="mailto:kim@stjcsh.org">kim@stjcsh.org</a></span></p>
+<p class="person"><span class="n">Brian Pierce</span><span class="r">Superintendent, The Memorial Cemetery of St. John&rsquo;s Church</span><span class="c"><a href="tel:+15166926748">(516) 692-6748</a> &middot; <a href="mailto:cemetery@stjcsh.org">cemetery@stjcsh.org</a></span></p>
+</div>
+</div></section>
+</main>
 </div>
 <footer><div class="wrap"><div class="cols">
 <div>
@@ -175,5 +502,47 @@ or Rite II, p.&nbsp;491.</p>
 <!-- footer-socials:end -->
 </div></footer>
 <script src="/assets/nav.js" defer></script>
+<script>
+/* Planning form: sends to Netlify Forms without leaving the page.
+   If sending fails for any reason, the family is told to call, never left guessing. */
+(function () {
+  var f = document.getElementById("fp-form"); if (!f) return;
+  var st = document.getElementById("fp-status"), go = document.getElementById("fp-send");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    go.disabled = true; st.textContent = "";
+    fetch("/worship/funeral-services/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(f)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      f.hidden = true; document.getElementById("fp-thanks").hidden = false;
+      document.getElementById("planning-form").scrollIntoView({ behavior: "smooth" });
+    }).catch(function () {
+      go.disabled = false;
+      st.textContent = "We could not send the form just now. Please call the parish office at (516) 692-6368, or print the form and bring it in.";
+    });
+  });
+})();
+</script>
+<script>
+/* Open the fold-out a link points to (the two buttons at the top, or a shared link with #planning-form). */
+(function () {
+  function reveal(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(hash.slice(1)); if (!el) return;
+    var d = el.closest ? el.closest("details") : null;
+    if (el.tagName === "DETAILS") d = el;
+    if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); reveal(a.getAttribute("href")); }
+  });
+  reveal(location.hash);
+})();
+</script>
 </body>
 </html>
