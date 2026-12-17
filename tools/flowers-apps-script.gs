@@ -26,6 +26,9 @@
  * ONE ROW PER NAME: each name gets its own row (columns D and E), so you can sort and filter.
  * Rows from the same submission share an Entry code (column A).
  *
+ * KEEP THE LAYOUT: the script writes columns A to J in a fixed order (see HEADERS). Do not insert
+ * or delete columns inside A to J. Add your own helper columns to the RIGHT of column J only.
+ *
  * MATCHING TO REALM: each season, compare this sheet with the REALM gifts to the
  * flowers fund. Mark column J "Gift received" once the two match. A row with no
  * matching gift after a week or so is worth a friendly nudge.
@@ -124,7 +127,13 @@ function doPost(e) {
       return [entry, now, occasion + ' ' + year, r[0], r[1], name, email, phone,
               i === 0 ? note : '', ''];
     });
-    sh.getRange(sh.getLastRow() + 1, 1, out.length, HEADERS.length).setValues(out);
+    // Find the first free row by looking only at the columns this script writes (A to J).
+    // sh.getLastRow() is not used: a helper formula filled down another column (for example an
+    // ARRAYFORMULA for "Last Name") makes it report the bottom of the sheet, and new rows
+    // would be written far below the real list.
+    var start = nextRow_(sh);
+    if (start + out.length - 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), start + out.length - 1 - sh.getMaxRows());
+    sh.getRange(start, 1, out.length, HEADERS.length).setValues(out);
 
     try { sendConfirmation_(name, email, occasion + ' ' + year, memory, honor); } catch (x) {}
     try { if (NOTIFY) sendNotice_(name, email, occasion + ' ' + year, memory, honor); } catch (x) {}
@@ -155,6 +164,17 @@ function sendNotice_(name, email, occasion, memory, honor) {
     subject: 'Flower names: ' + name + (occasion ? ' (' + occasion + ')' : ''),
     body: ['From: ' + name + ' <' + email + '>', '',
            'In memory of:', memory || '(none)', '', 'In thanksgiving / honor of:', honor || '(none)'].join('\n') });
+}
+
+// First empty row after the last row that has anything in columns A to J.
+function nextRow_(sh) {
+  var vals = sh.getRange(1, 1, sh.getMaxRows(), HEADERS.length).getValues();
+  for (var i = vals.length - 1; i >= 1; i--) {
+    for (var j = 0; j < vals[i].length; j++) {
+      if (String(vals[i][j]).trim() !== '') return i + 2;
+    }
+  }
+  return 2;
 }
 
 // Trim, cap length, and defuse spreadsheet formulas (=, +, -, @ at the start).
