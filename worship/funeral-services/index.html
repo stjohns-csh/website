@@ -44,6 +44,20 @@
 .fp-acc{max-width:64ch}
 .fp-acc .acc-body h3{font-size:1.3rem;margin-top:1.2em}
 .fp-acc .acc-body>h3:first-child{margin-top:0}
+.fp-list li{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding-left:0;text-indent:0}
+.fp-list .fp-item{flex:1;min-width:0}
+.fp-hymns li{padding-left:0;text-indent:0}
+.fp-pick{flex:none;font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--teal);border-radius:4px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.fp-pick:hover{border-color:var(--blue)}
+.fp-pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fp-pick[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fp-list li.fp-picked{background:var(--highlight)}
+.fp-bar{position:sticky;bottom:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 -6px 20px rgba(0,20,40,.18)}
+.fp-bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:12px;padding-bottom:12px}
+.fp-bar span{flex:1;min-width:12ch;font-weight:700}
+.fp-bar .button{background:#fff;color:var(--blue);padding:11px 20px}
+.fp-bar #fp-clear{font:inherit;font-size:.9rem;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}
+@media (max-width:600px){.fp-list li{flex-direction:column;gap:6px;align-items:flex-start}}
 .fp-list a{text-decoration:none}
 .fp-list a:hover strong,.fp-list a:focus-visible strong{text-decoration:underline}
 .fp-list .fp-nolink{padding-left:0;text-indent:0}
@@ -69,20 +83,7 @@
 .fp-fees th,.fp-fees td{padding:.75em 0;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
 .fp-fees th span{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
 .fp-fees td{text-align:right;font-weight:700;white-space:nowrap;padding-left:1em}
-#fp-form label,#fp-form legend{display:block;font-weight:700;color:var(--blue-dark);margin:1.1em 0 .35em;padding:0;font-size:1rem}
-#fp-form input[type=text],#fp-form input[type=tel],#fp-form input[type=email],#fp-form textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid #cfc8b4;border-radius:6px;background:#fff;color:var(--ink)}
-#fp-form input:focus-visible,#fp-form textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--blue)}
-#fp-form fieldset{border:0;margin:0;padding:0}
-#fp-form .fp-opt{font-weight:400;color:var(--ink);margin:.2em 0;display:flex;gap:.6em;align-items:baseline}
-#fp-form .fp-opt input{flex:none;width:1.1em;height:1.1em;accent-color:var(--blue)}
-.fp-two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
-#fp-form button{border:0;cursor:pointer;margin-top:1.4em}
-#fp-form button:disabled{opacity:.6;cursor:wait}
-.fp-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.fp-status{color:#9b2c1f;margin:.6em 0 0}
-.fp-thanks h3{margin-top:.4em}
-@media (max-width:600px){.fp-two{grid-template-columns:1fr}}
-@media print{.siteheader,footer,.fp-paths .button,#fp-send{display:none}}
+@media print{.siteheader,footer,.fp-paths .button,.fp-pick,.fp-bar{display:none}}
 </style>
 </head>
 <body>
@@ -177,7 +178,7 @@ alone.</p>
 Please settle the date with the church before it is announced.</p>
 <h3>3. Meet with the clergy</h3>
 <p>Together we plan the service: the readings, the hymns, and those who will take part. The
-<a href="#planning-form">planning form</a> below is a good place to begin.</p>
+<a href="/worship/funeral-services/planning-form/">planning form</a> is a good place to begin.</p>
 <h3>4. Let the parish help</h3>
 <p>The office prepares the service leaflet, and the people of St. John&rsquo;s will hold you in prayer.</p>
 </div></details>
@@ -204,46 +205,46 @@ columbarium, then or on another day, the body or ashes are laid to rest.</p>
 </div></details>
 
 <details class="accordion" id="readings"><summary>Choosing the readings</summary><div class="acc-body prose">
-<p>The Prayer Book appoints the passages below. Each reference opens that chapter in the New Revised Standard Version at the Bible Society&rsquo;s website. You may choose one from each group, or
+<p>The Prayer Book appoints the passages below. Each reference opens that chapter in the New Revised Standard Version at the Bible Society&rsquo;s website. Choose the ones you would like, and they will be carried to the planning form. You may choose one from each group, or
 fewer. Family members and friends are welcome to read the lessons and to lead the psalm; the Gospel is read by a
 priest or deacon.</p>
 <p class="acc-group">From the Old Testament</p>
 <ul class="fp-list">
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Isaiah/25/" target="_blank" rel="noopener"><strong>Isaiah 25:6&ndash;9</strong></a> He will swallow up death for ever</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Isaiah/61/" target="_blank" rel="noopener"><strong>Isaiah 61:1&ndash;3</strong></a> To comfort those who mourn</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Lamentations/3/" target="_blank" rel="noopener"><strong>Lamentations 3:22&ndash;26, 31&ndash;33</strong></a> The Lord is good to those who wait for him</li>
-<li class="fp-nolink"><details class="fp-reading"><summary><strong>Wisdom 3:1&ndash;5, 9</strong> The souls of the righteous are in the hand of God</summary><div class="fp-text"><p>But the souls of the righteous are in the hand of God, and there shall no torment touch them. In the sight of the unwise they seemed to die: and their departure is taken for misery, And their going from us to be utter destruction: but they are in peace.</p><p>For though they be punished in the sight of men, yet is their hope full of immortality. And having been a little chastised, they shall be greatly rewarded: for God proved them, and found them worthy for himself.</p><p>They that put their trust in him shall understand the truth: and such as be faithful in love shall abide with him: for grace and mercy is to his saints, and he hath care for his elect.</p><p class="fp-note">From the Apocrypha, given here in the King James Version.</p></div></details></li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Job/19/" target="_blank" rel="noopener"><strong>Job 19:21&ndash;27a</strong></a> I know that my Redeemer lives</li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Isaiah/25/" target="_blank" rel="noopener"><strong>Isaiah 25:6&ndash;9</strong></a> He will swallow up death for ever</span><button type="button" class="fp-pick" data-group="reading-old-testament" data-value="Isaiah 25:6&ndash;9 &ndash; He will swallow up death for ever" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Isaiah/61/" target="_blank" rel="noopener"><strong>Isaiah 61:1&ndash;3</strong></a> To comfort those who mourn</span><button type="button" class="fp-pick" data-group="reading-old-testament" data-value="Isaiah 61:1&ndash;3 &ndash; To comfort those who mourn" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Lamentations/3/" target="_blank" rel="noopener"><strong>Lamentations 3:22&ndash;26, 31&ndash;33</strong></a> The Lord is good to those who wait for him</span><button type="button" class="fp-pick" data-group="reading-old-testament" data-value="Lamentations 3:22&ndash;26, 31&ndash;33 &ndash; The Lord is good to those who wait for him" aria-pressed="false">Choose this reading</button></li>
+<li class="fp-nolink"><div class="fp-item"><details class="fp-reading"><summary><strong>Wisdom 3:1&ndash;5, 9</strong> The souls of the righteous are in the hand of God</summary><div class="fp-text"><p>But the souls of the righteous are in the hand of God, and there shall no torment touch them. In the sight of the unwise they seemed to die: and their departure is taken for misery, And their going from us to be utter destruction: but they are in peace.</p><p>For though they be punished in the sight of men, yet is their hope full of immortality. And having been a little chastised, they shall be greatly rewarded: for God proved them, and found them worthy for himself.</p><p>They that put their trust in him shall understand the truth: and such as be faithful in love shall abide with him: for grace and mercy is to his saints, and he hath care for his elect.</p><p class="fp-note">From the Apocrypha, given here in the King James Version.</p></div></details></div><button type="button" class="fp-pick" data-group="reading-old-testament" data-value="Wisdom 3:1&ndash;5, 9 &ndash; The souls of the righteous are in the hand of God" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Job/19/" target="_blank" rel="noopener"><strong>Job 19:21&ndash;27a</strong></a> I know that my Redeemer lives</span><button type="button" class="fp-pick" data-group="reading-old-testament" data-value="Job 19:21&ndash;27a &ndash; I know that my Redeemer lives" aria-pressed="false">Choose this reading</button></li>
 </ul>
 <p class="acc-group">Psalms</p>
 <ul class="fp-list">
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/23/" target="_blank" rel="noopener"><strong>Psalm 23</strong></a> The Lord is my shepherd</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/27/" target="_blank" rel="noopener"><strong>Psalm 27</strong></a> The Lord is my light and my salvation</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/42/" target="_blank" rel="noopener"><strong>Psalm 42:1&ndash;7</strong></a> As the deer longs for the water-brooks</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/46/" target="_blank" rel="noopener"><strong>Psalm 46</strong></a> God is our refuge and strength</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/90/" target="_blank" rel="noopener"><strong>Psalm 90:1&ndash;12</strong></a> Lord, you have been our refuge</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/106/" target="_blank" rel="noopener"><strong>Psalm 106:1&ndash;5</strong></a> Give thanks to the Lord, for he is good</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/116/" target="_blank" rel="noopener"><strong>Psalm 116</strong></a> I love the Lord, because he has heard my voice</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/121/" target="_blank" rel="noopener"><strong>Psalm 121</strong></a> I lift up my eyes to the hills</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/130/" target="_blank" rel="noopener"><strong>Psalm 130</strong></a> Out of the depths have I called to you</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/139/" target="_blank" rel="noopener"><strong>Psalm 139:1&ndash;11</strong></a> Lord, you have searched me out and known me</li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/23/" target="_blank" rel="noopener"><strong>Psalm 23</strong></a> The Lord is my shepherd</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 23 &ndash; The Lord is my shepherd" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/27/" target="_blank" rel="noopener"><strong>Psalm 27</strong></a> The Lord is my light and my salvation</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 27 &ndash; The Lord is my light and my salvation" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/42/" target="_blank" rel="noopener"><strong>Psalm 42:1&ndash;7</strong></a> As the deer longs for the water-brooks</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 42:1&ndash;7 &ndash; As the deer longs for the water-brooks" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/46/" target="_blank" rel="noopener"><strong>Psalm 46</strong></a> God is our refuge and strength</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 46 &ndash; God is our refuge and strength" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/90/" target="_blank" rel="noopener"><strong>Psalm 90:1&ndash;12</strong></a> Lord, you have been our refuge</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 90:1&ndash;12 &ndash; Lord, you have been our refuge" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/106/" target="_blank" rel="noopener"><strong>Psalm 106:1&ndash;5</strong></a> Give thanks to the Lord, for he is good</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 106:1&ndash;5 &ndash; Give thanks to the Lord, for he is good" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/116/" target="_blank" rel="noopener"><strong>Psalm 116</strong></a> I love the Lord, because he has heard my voice</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 116 &ndash; I love the Lord, because he has heard my voice" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/121/" target="_blank" rel="noopener"><strong>Psalm 121</strong></a> I lift up my eyes to the hills</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 121 &ndash; I lift up my eyes to the hills" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/130/" target="_blank" rel="noopener"><strong>Psalm 130</strong></a> Out of the depths have I called to you</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 130 &ndash; Out of the depths have I called to you" aria-pressed="false">Choose this psalm</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Psalms/139/" target="_blank" rel="noopener"><strong>Psalm 139:1&ndash;11</strong></a> Lord, you have searched me out and known me</span><button type="button" class="fp-pick" data-group="reading-psalm" data-value="Psalm 139:1&ndash;11 &ndash; Lord, you have searched me out and known me" aria-pressed="false">Choose this psalm</button></li>
 </ul>
 <p class="acc-group">From the New Testament</p>
 <ul class="fp-list">
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Romans/8/" target="_blank" rel="noopener"><strong>Romans 8:14&ndash;19, 34&ndash;35, 37&ndash;39</strong></a> The glory that shall be revealed</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/1Corinthians/15/" target="_blank" rel="noopener"><strong>1 Corinthians 15:20&ndash;26, 35&ndash;38, 42&ndash;44, 53&ndash;58</strong></a> The imperishable body</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/2Corinthians/4/" target="_blank" rel="noopener"><strong>2 Corinthians 4:16&ndash;5:9</strong></a> Things that are unseen are eternal</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/1John/3/" target="_blank" rel="noopener"><strong>1 John 3:1&ndash;2</strong></a> We shall be like him</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Revelation/7/" target="_blank" rel="noopener"><strong>Revelation 7:9&ndash;17</strong></a> God will wipe away every tear</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Revelation/21/" target="_blank" rel="noopener"><strong>Revelation 21:2&ndash;7</strong></a> Behold, I make all things new</li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Romans/8/" target="_blank" rel="noopener"><strong>Romans 8:14&ndash;19, 34&ndash;35, 37&ndash;39</strong></a> The glory that shall be revealed</span><button type="button" class="fp-pick" data-group="reading-new-testament" data-value="Romans 8:14&ndash;19, 34&ndash;35, 37&ndash;39 &ndash; The glory that shall be revealed" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/1Corinthians/15/" target="_blank" rel="noopener"><strong>1 Corinthians 15:20&ndash;26, 35&ndash;38, 42&ndash;44, 53&ndash;58</strong></a> The imperishable body</span><button type="button" class="fp-pick" data-group="reading-new-testament" data-value="1 Corinthians 15:20&ndash;26, 35&ndash;38, 42&ndash;44, 53&ndash;58 &ndash; The imperishable body" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/2Corinthians/4/" target="_blank" rel="noopener"><strong>2 Corinthians 4:16&ndash;5:9</strong></a> Things that are unseen are eternal</span><button type="button" class="fp-pick" data-group="reading-new-testament" data-value="2 Corinthians 4:16&ndash;5:9 &ndash; Things that are unseen are eternal" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/1John/3/" target="_blank" rel="noopener"><strong>1 John 3:1&ndash;2</strong></a> We shall be like him</span><button type="button" class="fp-pick" data-group="reading-new-testament" data-value="1 John 3:1&ndash;2 &ndash; We shall be like him" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Revelation/7/" target="_blank" rel="noopener"><strong>Revelation 7:9&ndash;17</strong></a> God will wipe away every tear</span><button type="button" class="fp-pick" data-group="reading-new-testament" data-value="Revelation 7:9&ndash;17 &ndash; God will wipe away every tear" aria-pressed="false">Choose this reading</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/Revelation/21/" target="_blank" rel="noopener"><strong>Revelation 21:2&ndash;7</strong></a> Behold, I make all things new</span><button type="button" class="fp-pick" data-group="reading-new-testament" data-value="Revelation 21:2&ndash;7 &ndash; Behold, I make all things new" aria-pressed="false">Choose this reading</button></li>
 </ul>
 <p class="acc-group">The Gospel</p>
 <ul class="fp-list">
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/5/" target="_blank" rel="noopener"><strong>John 5:24&ndash;27</strong></a> He who believes has everlasting life</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/6/" target="_blank" rel="noopener"><strong>John 6:37&ndash;40</strong></a> All that the Father gives me will come to me</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/10/" target="_blank" rel="noopener"><strong>John 10:11&ndash;16</strong></a> I am the good shepherd</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/11/" target="_blank" rel="noopener"><strong>John 11:21&ndash;27</strong></a> I am the resurrection and the life</li>
-<li><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/14/" target="_blank" rel="noopener"><strong>John 14:1&ndash;6</strong></a> In my Father&rsquo;s house are many mansions</li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/5/" target="_blank" rel="noopener"><strong>John 5:24&ndash;27</strong></a> He who believes has everlasting life</span><button type="button" class="fp-pick" data-group="reading-gospel" data-value="John 5:24&ndash;27 &ndash; He who believes has everlasting life" aria-pressed="false">Choose this Gospel</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/6/" target="_blank" rel="noopener"><strong>John 6:37&ndash;40</strong></a> All that the Father gives me will come to me</span><button type="button" class="fp-pick" data-group="reading-gospel" data-value="John 6:37&ndash;40 &ndash; All that the Father gives me will come to me" aria-pressed="false">Choose this Gospel</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/10/" target="_blank" rel="noopener"><strong>John 10:11&ndash;16</strong></a> I am the good shepherd</span><button type="button" class="fp-pick" data-group="reading-gospel" data-value="John 10:11&ndash;16 &ndash; I am the good shepherd" aria-pressed="false">Choose this Gospel</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/11/" target="_blank" rel="noopener"><strong>John 11:21&ndash;27</strong></a> I am the resurrection and the life</span><button type="button" class="fp-pick" data-group="reading-gospel" data-value="John 11:21&ndash;27 &ndash; I am the resurrection and the life" aria-pressed="false">Choose this Gospel</button></li>
+<li><span class="fp-item"><a href="https://www.biblesociety.org.uk/explore-the-bible/read/eng/NRSV/John/14/" target="_blank" rel="noopener"><strong>John 14:1&ndash;6</strong></a> In my Father&rsquo;s house are many mansions</span><button type="button" class="fp-pick" data-group="reading-gospel" data-value="John 14:1&ndash;6 &ndash; In my Father&rsquo;s house are many mansions" aria-pressed="false">Choose this Gospel</button></li>
 </ul>
 <p>If another passage of Scripture was especially dear to the one who has died, tell the clergy. There is usually a
 way to include it.</p>
@@ -251,46 +252,46 @@ way to include it.</p>
 
 <details class="accordion" id="hymns"><summary>Hymns we recommend</summary><div class="acc-body prose">
 <p>Hymns are the congregation&rsquo;s own voice in the service. These, from <em>The Hymnal 1982</em>, are well known
-and well suited to a funeral. Most services have three or four.</p>
+and well suited to a funeral. Most services have three or four. Choose one for each place in the service, and they will be carried to the planning form.</p>
 <p><a class="button" href="https://www.youtube.com/playlist?list=PLBYUeknNVpwRjWwtv9ErMXqJCPJ1722S3">Hear these hymns on YouTube</a></p>
 <p class="acc-group">At the entrance</p>
 <ul class="fp-list fp-hymns">
-<li><strong>208</strong> The strife is o&rsquo;er</li>
-<li><strong>287</strong> For all the saints</li>
-<li><strong>388</strong> O worship the King, all glorious above</li>
-<li><strong>390</strong> Praise to the Lord, the Almighty</li>
-<li><strong>526</strong> Let saints on earth in concert sing</li>
-<li><strong>637</strong> How firm a foundation</li>
-<li><strong>680</strong> O God, our help in ages past</li>
-<li><strong>688</strong> A mighty fortress is our God</li>
-<li><strong>690</strong> Guide me, O thou great Jehovah</li>
+<li><span class="fp-item"><strong>208</strong> The strife is o&rsquo;er</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="208 &ndash; The strife is o&rsquo;er" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>287</strong> For all the saints</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="287 &ndash; For all the saints" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>388</strong> O worship the King, all glorious above</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="388 &ndash; O worship the King, all glorious above" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>390</strong> Praise to the Lord, the Almighty</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="390 &ndash; Praise to the Lord, the Almighty" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>526</strong> Let saints on earth in concert sing</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="526 &ndash; Let saints on earth in concert sing" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>637</strong> How firm a foundation</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="637 &ndash; How firm a foundation" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>680</strong> O God, our help in ages past</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="680 &ndash; O God, our help in ages past" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>688</strong> A mighty fortress is our God</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="688 &ndash; A mighty fortress is our God" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>690</strong> Guide me, O thou great Jehovah</span><button type="button" class="fp-pick" data-group="hymn-entrance" data-value="690 &ndash; Guide me, O thou great Jehovah" aria-pressed="false">Choose this hymn</button></li>
 </ul>
 <p class="acc-group">At the readings</p>
 <ul class="fp-list fp-hymns">
-<li><strong>447</strong> The Christ who died but rose again</li>
-<li><strong>482</strong> Lord of all hopefulness, Lord of all joy</li>
-<li><strong>635</strong> If thou but trust in God to guide thee</li>
-<li><strong>669</strong> Commit thou all that grieves thee</li>
+<li><span class="fp-item"><strong>447</strong> The Christ who died but rose again</span><button type="button" class="fp-pick" data-group="hymn-readings" data-value="447 &ndash; The Christ who died but rose again" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>482</strong> Lord of all hopefulness, Lord of all joy</span><button type="button" class="fp-pick" data-group="hymn-readings" data-value="482 &ndash; Lord of all hopefulness, Lord of all joy" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>635</strong> If thou but trust in God to guide thee</span><button type="button" class="fp-pick" data-group="hymn-readings" data-value="635 &ndash; If thou but trust in God to guide thee" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>669</strong> Commit thou all that grieves thee</span><button type="button" class="fp-pick" data-group="hymn-readings" data-value="669 &ndash; Commit thou all that grieves thee" aria-pressed="false">Choose this hymn</button></li>
 </ul>
 <p class="acc-group">At the offertory and Communion</p>
 <ul class="fp-list fp-hymns">
-<li><strong>335</strong> I am the bread of life</li>
-<li><strong>448</strong> O love, how deep, how broad, how high</li>
-<li><strong>645</strong> The King of love my shepherd is</li>
-<li><strong>662</strong> Abide with me, fast falls the eventide</li>
-<li><strong>671</strong> Amazing grace, how sweet the sound</li>
+<li><span class="fp-item"><strong>335</strong> I am the bread of life</span><button type="button" class="fp-pick" data-group="hymn-communion" data-value="335 &ndash; I am the bread of life" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>448</strong> O love, how deep, how broad, how high</span><button type="button" class="fp-pick" data-group="hymn-communion" data-value="448 &ndash; O love, how deep, how broad, how high" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>645</strong> The King of love my shepherd is</span><button type="button" class="fp-pick" data-group="hymn-communion" data-value="645 &ndash; The King of love my shepherd is" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>662</strong> Abide with me, fast falls the eventide</span><button type="button" class="fp-pick" data-group="hymn-communion" data-value="662 &ndash; Abide with me, fast falls the eventide" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>671</strong> Amazing grace, how sweet the sound</span><button type="button" class="fp-pick" data-group="hymn-communion" data-value="671 &ndash; Amazing grace, how sweet the sound" aria-pressed="false">Choose this hymn</button></li>
 </ul>
 <p class="acc-group">At the close</p>
 <ul class="fp-list fp-hymns">
-<li><strong>356</strong> May choirs of angels lead you</li>
-<li><strong>358</strong> Christ the Victorious, give to your servants rest</li>
-<li><strong>492</strong> Sing, ye faithful, sing with gladness</li>
-<li><strong>618</strong> Ye watchers and ye holy ones</li>
-<li><strong>620</strong> Jerusalem, my happy home</li>
-<li><strong>623</strong> O what their joy and their glory must be</li>
-<li><strong>624</strong> Jerusalem the golden</li>
-<li><strong>625</strong> Ye holy angels bright</li>
-<li><strong>608</strong> Eternal Father, strong to save</li>
+<li><span class="fp-item"><strong>356</strong> May choirs of angels lead you</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="356 &ndash; May choirs of angels lead you" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>358</strong> Christ the Victorious, give to your servants rest</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="358 &ndash; Christ the Victorious, give to your servants rest" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>492</strong> Sing, ye faithful, sing with gladness</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="492 &ndash; Sing, ye faithful, sing with gladness" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>618</strong> Ye watchers and ye holy ones</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="618 &ndash; Ye watchers and ye holy ones" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>620</strong> Jerusalem, my happy home</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="620 &ndash; Jerusalem, my happy home" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>623</strong> O what their joy and their glory must be</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="623 &ndash; O what their joy and their glory must be" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>624</strong> Jerusalem the golden</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="624 &ndash; Jerusalem the golden" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>625</strong> Ye holy angels bright</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="625 &ndash; Ye holy angels bright" aria-pressed="false">Choose this hymn</button></li>
+<li><span class="fp-item"><strong>608</strong> Eternal Father, strong to save</span><button type="button" class="fp-pick" data-group="hymn-close" data-value="608 &ndash; Eternal Father, strong to save" aria-pressed="false">Choose this hymn</button></li>
 </ul>
 <p>Our musicians are glad to help you choose, and to talk with you about a soloist or any other music you have in
 mind. The parish office will put you in touch.</p>
@@ -350,80 +351,13 @@ which is often read after the funeral.</p>
 <p>The clergy are always glad to talk any of this through with you.</p>
 </div></details>
 <details class="accordion" id="planning-form"><summary>The planning form</summary><div class="acc-body prose">
-<p>Fill in as much or as little as you can. Nothing here is final until you have talked with the clergy, and
-anything may be changed later. If you would rather write by hand,
-<a href="/assets/funeral-planning-form.pdf">print the form</a> and return it to the parish office.</p>
-
-<form id="fp-form" name="funeral-planning" method="POST" data-netlify="true" netlify-honeypot="website" action="/worship/funeral-services/">
-<input type="hidden" name="form-name" value="funeral-planning">
-<p class="fp-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-
-<fieldset><legend>This form records</legend>
-<label class="fp-opt"><input type="radio" name="purpose" value="My own wishes, to keep on file" required> my own wishes, to keep on file</label>
-<label class="fp-opt"><input type="radio" name="purpose" value="Plans for a funeral now being arranged"> plans for a funeral now being arranged</label>
-</fieldset>
-
-<h3>The person whose funeral this is</h3>
-<label for="fp-name">Full name</label><input id="fp-name" type="text" name="full-name" required>
-<div class="fp-two">
-<div><label for="fp-dob">Date of birth</label><input id="fp-dob" type="text" name="date-of-birth"></div>
-<div><label for="fp-dod">Date of death, if this applies</label><input id="fp-dod" type="text" name="date-of-death"></div>
-</div>
-
-<h3>The person completing this form</h3>
-<div class="fp-two">
-<div><label for="fp-cname">Your name</label><input id="fp-cname" type="text" name="contact-name" autocomplete="name" required></div>
-<div><label for="fp-rel">Relationship</label><input id="fp-rel" type="text" name="relationship"></div>
-</div>
-<div class="fp-two">
-<div><label for="fp-tel">Telephone</label><input id="fp-tel" type="tel" name="telephone" autocomplete="tel" required></div>
-<div><label for="fp-email">Email</label><input id="fp-email" type="email" name="email" autocomplete="email"></div>
-</div>
-
-<h3>Funeral home and burial</h3>
-<label for="fp-fh">Funeral home, and its telephone if you have it</label><input id="fp-fh" type="text" name="funeral-home">
-<fieldset><legend>There will be</legend>
-<label class="fp-opt"><input type="radio" name="disposition" value="Burial of the body"> burial of the body</label>
-<label class="fp-opt"><input type="radio" name="disposition" value="Cremation"> cremation</label>
-<label class="fp-opt"><input type="radio" name="disposition" value="Not yet decided"> not yet decided</label>
-</fieldset>
-<label for="fp-cem">Place of burial, and plot or niche if known</label><input id="fp-cem" type="text" name="place-of-burial" placeholder="The Memorial Cemetery of St. John&rsquo;s Church, or another">
-
-<h3>The service</h3>
-<fieldset><legend>Rite</legend>
-<label class="fp-opt"><input type="radio" name="rite" value="Rite I"> Rite I, traditional language</label>
-<label class="fp-opt"><input type="radio" name="rite" value="Rite II"> Rite II, contemporary language</label>
-<label class="fp-opt"><input type="radio" name="rite" value="The clergy may choose"> the clergy may choose</label>
-</fieldset>
-<fieldset><legend>Holy Communion</legend>
-<label class="fp-opt"><input type="radio" name="communion" value="Yes"> yes</label>
-<label class="fp-opt"><input type="radio" name="communion" value="No"> no</label>
-<label class="fp-opt"><input type="radio" name="communion" value="The clergy may choose"> the clergy may choose</label>
-</fieldset>
-<label for="fp-when">Preferred day and time, if a funeral is now being arranged</label><input id="fp-when" type="text" name="preferred-day-time">
-
-<h3>Readings and hymns</h3>
-<label for="fp-read">Readings, and who might read them</label><textarea id="fp-read" name="readings" rows="4"></textarea>
-<label for="fp-hymns">Hymns and other music</label><textarea id="fp-hymns" name="hymns" rows="4"></textarea>
-
-<h3>People and arrangements</h3>
-<label for="fp-people">Pallbearers, ushers, and anyone who might offer a remembrance</label><textarea id="fp-people" name="people" rows="3"></textarea>
-<fieldset><legend>Reception</legend>
-<label class="fp-opt"><input type="radio" name="reception" value="At St. John's"> at St. John&rsquo;s</label>
-<label class="fp-opt"><input type="radio" name="reception" value="Elsewhere"> elsewhere</label>
-<label class="fp-opt"><input type="radio" name="reception" value="None"> none</label>
-</fieldset>
-<label for="fp-gifts">Memorial gifts in place of flowers, to</label><input id="fp-gifts" type="text" name="memorial-gifts">
-<label for="fp-else">Anything else we should know</label><textarea id="fp-else" name="anything-else" rows="4"></textarea>
-
-<p><button type="submit" class="button" id="fp-send">Send to the parish office</button></p>
-<p class="fp-status" id="fp-status" role="status" aria-live="polite"></p>
-</form>
-<div class="fp-thanks" id="fp-thanks" hidden>
-<h3>Thank you.</h3>
-<p>Your form has reached the parish office, and one of the clergy will be in touch. If a death has occurred or is
-near, please also call us now at <a href="tel:+15166926368">(516) 692-6368</a>.</p>
-</div>
+<p>The planning form records the choices for a funeral: the person, the family contact, the service, the readings
+and hymns. Fill in as much or as little as you can. Nothing is final until you have talked with the clergy, and
+anything may be changed later.</p>
+<div id="fp-chosen" hidden><p class="acc-group">Your choices so far</p><ul class="fp-list" id="fp-chosen-list"></ul></div>
+<p><a class="button" href="/worship/funeral-services/planning-form/">Open the planning form</a></p>
+<p>If you would rather write by hand, <a href="/assets/funeral-planning-form.pdf">print the form</a> and return it
+to the parish office.</p>
 </div></details>
 </div></div></section>
 
@@ -436,6 +370,7 @@ near, please also call us now at <a href="tel:+15166926368">(516) 692-6368</a>.<
 </div>
 </div></section>
 </main>
+<div class="fp-bar" id="fp-bar" hidden><div class="wrap"><span id="fp-bar-count"></span><a class="button" href="/worship/funeral-services/planning-form/">Continue to the planning form</a><button type="button" id="fp-clear">Clear</button></div></div>
 </div>
 <footer><div class="wrap"><div class="cols">
 <div>
@@ -503,31 +438,6 @@ near, please also call us now at <a href="tel:+15166926368">(516) 692-6368</a>.<
 </div></footer>
 <script src="/assets/nav.js" defer></script>
 <script>
-/* Planning form: sends to Netlify Forms without leaving the page.
-   If sending fails for any reason, the family is told to call, never left guessing. */
-(function () {
-  var f = document.getElementById("fp-form"); if (!f) return;
-  var st = document.getElementById("fp-status"), go = document.getElementById("fp-send");
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!f.reportValidity()) return;
-    go.disabled = true; st.textContent = "";
-    fetch("/worship/funeral-services/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(f)).toString()
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      f.hidden = true; document.getElementById("fp-thanks").hidden = false;
-      document.getElementById("planning-form").scrollIntoView({ behavior: "smooth" });
-    }).catch(function () {
-      go.disabled = false;
-      st.textContent = "We could not send the form just now. Please call the parish office at (516) 692-6368, or print the form and bring it in.";
-    });
-  });
-})();
-</script>
-<script>
 /* Open the fold-out a link points to (the two buttons at the top, or a shared link with #planning-form). */
 (function () {
   function reveal(hash) {
@@ -542,6 +452,39 @@ near, please also call us now at <a href="tel:+15166926368">(516) 692-6368</a>.<
     if (a) { e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); reveal(a.getAttribute("href")); }
   });
   reveal(location.hash);
+})();
+</script>
+<script>
+/* "Choose this reading / hymn": one choice per group, remembered on this device and carried to the planning form. */
+(function () {
+  var KEY = "stjFuneralChoices", mem = {};
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return mem; } }
+  function save(c) { mem = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
+  var ORDER = ["reading-old-testament", "reading-psalm", "reading-new-testament", "reading-gospel", "hymn-entrance", "hymn-readings", "hymn-communion", "hymn-close"];
+  function paint() {
+    var c = load(), n = 0;
+    document.querySelectorAll(".fp-pick").forEach(function (b) {
+      var on = c[b.dataset.group] === b.dataset.value;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Chosen \u2713" : b.dataset.label;
+      b.closest("li").classList.toggle("fp-picked", on);
+    });
+    var list = document.getElementById("fp-chosen-list"); list.textContent = "";
+    ORDER.forEach(function (g) { if (c[g]) { n++; var li = document.createElement("li"); li.textContent = c[g]; list.appendChild(li); } });
+    document.getElementById("fp-chosen").hidden = !n;
+    document.getElementById("fp-bar").hidden = !n;
+    document.getElementById("fp-bar-count").textContent = n + (n === 1 ? " choice saved" : " choices saved");
+  }
+  document.querySelectorAll(".fp-pick").forEach(function (b) {
+    b.dataset.label = b.textContent;
+    b.addEventListener("click", function () {
+      var c = load();
+      if (c[b.dataset.group] === b.dataset.value) delete c[b.dataset.group]; else c[b.dataset.group] = b.dataset.value;
+      save(c); paint();
+    });
+  });
+  document.getElementById("fp-clear").addEventListener("click", function () { save({}); paint(); });
+  paint();
 })();
 </script>
 </body>
