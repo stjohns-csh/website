@@ -96,6 +96,16 @@
 </script>
 </head>
 <body>
+<!-- xmas-eve-banner:start — temporary. The Christmas Eve line drops off after 1 a.m. on 25 Dec 2026 and the whole banner hides itself at midnight ending 25 Dec; safe to delete this whole block any time after. -->
+<style>#xmas-eve-banner{text-align:center}@media (max-width:760px){#xmas-eve-banner{text-align:left}}</style>
+<div id="xmas-eve-banner" role="region" aria-label="Christmas services notice" style="background:#004687;color:#fff;padding:14px 20px;font-family:'PT Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:1.05rem;line-height:1.5">
+<strong style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;display:block;margin-bottom:2px">Merry Christmas!</strong>
+<span id="xmas-eve-line">Christmas Eve: <strong>4&nbsp;p.m.</strong> Pageant, <strong>6&nbsp;p.m.</strong> and <strong>10&nbsp;p.m.</strong> Holy Eucharist.<br></span>
+Christmas Day: <strong>10&nbsp;a.m.</strong> service. All services will be held as scheduled.<br>
+Trees and branches are down nearby. Please be safe and use caution.
+</div>
+<script>(function(){var n=Date.now(),b=document.getElementById('xmas-eve-banner'),e=document.getElementById('xmas-eve-line');if(n>Date.parse('2026-12-26T00:00:00-05:00')){if(b)b.parentNode.removeChild(b);}else if(n>Date.parse('2026-12-25T01:00:00-05:00')){if(e)e.parentNode.removeChild(e);}})();</script>
+<!-- xmas-eve-banner:end -->
 <div class="topblock">
 <header class="siteheader">
 <div class="topbar"><div class="wrap">
